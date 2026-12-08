@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Bloomy</title>
+
+    <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+
+        <a href="shop.html" class="logo">
+            ✿ WARD
+        </a>
+
+
+        <div class="nav-actions">
+
+            <a href="shop.html" class="search" aria-label="Continue shopping">⌕</a>
+            <a href="cart.html" class="cart-icon">
+                ♡ <span id="cart-count">0</span>
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> /
+        <span>Your Cart</span>
+    </div>
+
+    <!-- Cart Page -->
+    <main class="cart-container">
+
+        <h1>Your Cart</h1>
+
+        <div class="cart-layout">
+
+            <!-- Products -->
+            <section class="cart-products">
+
+                <div class="cart-header">
+                    <span>Product</span>
+                    <span>Price</span>
+                    <span>Quantity</span>
+                    <span>Total</span>
+                    <span></span>
+                </div>
+
+                <div id="cart-items">
+                    <!-- Products will be added using JavaScript -->
+                </div>
+
+                <div id="empty-cart" class="empty-cart" hidden>
+                    <h2>Your Cart Is Empty</h2>
+                    <p>You haven't added any flowers yet.</p>
+                    <a href="shop.html">
+                        Continue Shopping
+                    </a>
+                </div>
+
+                <a href="shop.html" class="continue-shopping">
+                    ← Continue Shopping
+                </a>
+
+            </section>
+
+            <!-- Order Summary -->
+            <aside class="order-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">0 EGP</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <strong id="shipping">0 EGP</strong>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <strong id="total">0 EGP</strong>
+                </div>
+
+                <p class="shipping-note">
+                    Shipping fees are calculated for this demo.
+                </p>
+
+                <button id="checkout" class="checkout-btn">
+                    Proceed to Checkout →
+                </button>
+
+                <p class="secure">
+                    ♡ Secure Checkout
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <section class="checkout-panel" id="checkout-panel" hidden>
+        <div class="checkout-card">
+            <button type="button" class="checkout-close" id="checkout-close" aria-label="Close checkout">×</button>
+            <p class="checkout-eyebrow">ALMOST YOURS</p>
+            <h2>Delivery details</h2>
+            <p class="checkout-intro">Add your details to place your Ward order.</p>
+            <form id="checkout-form">
+                <label for="customer-name">Full name</label>
+                <input id="customer-name" name="name" autocomplete="name" required maxlength="150">
+                <div class="checkout-two-columns">
+                    <div><label for="customer-email">Email</label><input id="customer-email" name="email" type="email" autocomplete="email" required></div>
+                    <div><label for="customer-phone">Phone</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+                </div>
+                <label for="customer-address">Delivery address</label>
+                <textarea id="customer-address" name="address" rows="3" required maxlength="500"></textarea>
+                <label for="order-notes">Order notes (optional)</label>
+                <textarea id="order-notes" name="notes" rows="2" maxlength="1000"></textarea>
+                <p class="checkout-message" id="checkout-message" role="status"></p>
+                <button type="submit" class="place-order-btn" id="place-order-btn">Place Order</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="cart-utils.js"></script>
+    <script src="cart.js"></script>
+
+</body>
+</html>

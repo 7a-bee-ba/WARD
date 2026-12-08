@@ -1,0 +1,55 @@
+# Ward Store — النسخة المختصرة
+
+هذه النسخة تحتفظ بالصفحات التي طلبتها فقط، مع الملفات المساعدة والـ PHP Backend اللازم لتشغيل المنتجات والسلة والـ checkout.
+
+## الصفحات الموجودة
+
+- `index.html` — الصفحة الرئيسية.
+- `shop.html` — عرض المنتجات من قاعدة البيانات.
+- `products.html?id=PRODUCT_ID` — تفاصيل المنتج المختار من Shop.
+- `cart.html` — السلة وإرسال الطلب.
+- `manage-products.html` — إضافة المنتجات وتعديلها وحذفها والبحث.
+
+## الملفات التي يجب الاحتفاظ بها
+
+- `backend/` — PHP API والاتصال بقاعدة البيانات.
+- `imges/` — صور المنتجات (اسم المجلد مكتوب `imges` بهذا الشكل، لذلك لا تعِد تسميته).
+- `cart-utils.js`, `cart.js`, `products.js`, `manage-products.js` — وظائف الصفحات.
+- ملفات CSS الخاصة بالصفحات الخمس.
+- `shop.php` — تحويل اختياري من الروابط القديمة إلى `shop.html`.
+
+## التشغيل على XAMPP83
+
+1. ضع مجلد `ward-store` داخل `C:\xampp83\htdocs`.
+2. شغّل Apache من XAMPP83.
+3. شغّل MySQL Server الذي يحتوي قاعدة `ward_store` على Port `3306`.
+4. افتح `backend/config/database.php` وتأكد أن بيانات الاتصال تطابق حساب MySQL الموجود على جهازك:
+   - Host: `127.0.0.1`
+   - Port: `3306`
+   - Database: `ward_store`
+   - Username: `ward_app`
+   - Password: غيّر قيمة `CHANGE_ME_TO_YOUR_WARD_APP_PASSWORD` داخل `database.php` إلى كلمة مرور `ward_app` التي نجح بها اختبار الاتصال من CMD. أو عيّن متغير البيئة `DB_PASS`.
+
+> إذا كان عندك `database.php` يعمل بالفعل على جهازك، احتفظ به ولا تستبدله بملف الإعدادات الموجود في نسخة ZIP. كلمات مرور MySQL محلية وتختلف من جهاز لآخر.
+
+## قاعدة البيانات الحالية
+
+إذا كانت قاعدة `ward_store` موجودة وبها منتجاتك، **لا تستورد** `schema.sql` أو `seed_products.sql` مرة أخرى. هذه الملفات مخصصة لإنشاء قاعدة جديدة فقط.
+
+لتمكين checkout لأول مرة، استورد `backend/database/commerce_schema.sql` مرة واحدة فقط داخل قاعدة `ward_store`. هذا ينشئ جداول العملاء والطلبات وعناصر الطلب دون حذف جدول المنتجات الحالي. إذا كانت هذه الجداول موجودة بالفعل، لا داعي لإعادة الاستيراد.
+
+## روابط الاختبار
+
+بعد تشغيل Apache:
+
+- الرئيسية: `http://localhost/ward-store/index.html`
+- المتجر: `http://localhost/ward-store/shop.html`
+- إدارة المنتجات: `http://localhost/ward-store/manage-products.html`
+- API الإحصائيات: `http://localhost/ward-store/backend/public/api/products/stats`
+- API المنتجات: `http://localhost/ward-store/backend/public/api/products`
+
+عند الضغط على منتج في Shop، تفتح صفحة `products.html?id=...` لنفس المنتج. ومن صفحة التفاصيل يمكن إضافته إلى السلة. ينشئ زر checkout طلبًا من خلال PHP API ويحدّث المخزون في قاعدة البيانات.
+
+## الصفحات المحذوفة من الواجهة
+
+أزلنا صفحات Dashboard وOrders وUsers وMessages وContact، وروابطها من القوائم. وظائف المنتجات والسلة والطلب ما زالت موجودة. لا يوجد في هذه النسخة واجهة إدارية لعرض الطلبات أو العملاء.
